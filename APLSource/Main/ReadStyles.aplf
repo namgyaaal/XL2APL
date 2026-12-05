@@ -12,27 +12,24 @@
      xf←(xfs[;1]∊⊂'xf')⌿xfs
      ⍝ Fills
      fill←1↓Prune'fills'
-     k←+\2=fill[;0] ⋄ fills←≢∪k
-     fg←1⌷⍉⊃⍪⌿(fill[;1]∊⊂'fgColor')⌿fill[;3]
-     bg←1⌷⍉⊃⍪⌿(fill[;1]∊⊂'bgColor')⌿fill[;3]
-     (fgm bgm)←(⊂fill[;1]){⍺∊⊂⍵}¨'fgColor' 'bgColor'
-     cm←'rgb'∘≡⍤⊃¨fill[;3]
-     fgi←¯1+k/⍨cm∧fgm
-     bgi←¯1+k/⍨cm∧bgm
+     k←¯1++\2=fill[;0] ⋄ fills←≢∪k
      (fgColor bgColor)←⊂fills 4⍴0 255 255 255
-     fgColor[fgi;]←⍉(4⍴256)⊤{Pargb∊1↓,⍵}¨fill[⍸cm∧fgm;3]
-     bgColor[bgi;]←⍉(4⍴256)⊤{Pargb∊1↓,⍵}¨fill[⍸cm∧bgm;3]
+     (fm bm)←{fill[;1]∊⊂⍵}¨'fgColor' 'bgColor'
+     mrgb←~(⊂⍬)∊⍨argb←Pargb¨fill GetAttribute'rgb'
+     (fgi bgi)←fm bm{(mrgb∧⍺)/⍵}¨⊂k
+     fgColor[fgi;]←⍉(4⍴256)⊤(mrgb∧fm)/argb
+     bgColor[bgi;]←⍉(4⍴256)⊤(mrgb∧bm)/argb
      ⍝ Fonts
-     font←Prune'fonts'
-     fk←¯1+(+\font[;1]∊⊂'font')
-     cm←'rgb'∘≡⍤⊃¨font[;3]
-     fntcnt←⊃1⊃⎕VFI⊃⌽⊃font[0;3]
-     fontColor←fntcnt 4⍴255 0 0 0
-     fontColor[cm/fk;]←⍉(4⍴256)⊤{Pargb∊1↓,⍵}¨font[⍸cm;3]
+     font←1↓Prune'fonts'
+     k←¯1++\font[;1]∊⊂'font' ⋄ fonts←≢∪k
+     fontColor←fonts 4⍴255 0 0 0
+     mrgb←~(⊂⍬)∊⍨argb←Pargb¨font GetAttribute'rgb'
+     fnti←mrgb/k
+     fontColor[fnti;]←⍉(4⍴256)⊤mrgb/argb
      ⍝ fontId fillId
-     styles←↑{∊1∘⊃⍤⎕VFI¨1↓3↑1⌷⍉⍵}¨xf[;3]
-     p.StyleColorFont←(⊂styles[;0])⌷fontColor
-     p.StyleColorForeground←(⊂styles[;1])⌷fgColor
-     p.StyleColorBackground←(⊂styles[;1])⌷bgColor
+     styles←⍉↑{1⊃⎕VFI∊' ',¨⍵}¨xf∘GetAttribute¨'fontId' 'fillId'
+     p.StyleColorFont←fontColor[styles[;0];]
+     p.StyleColorForeground←fgColor[styles[;1];]
+     p.StyleColorBackground←bgColor[styles[;1];]
      0
  }
