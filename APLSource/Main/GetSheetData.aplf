@@ -20,9 +20,8 @@
      p.Block←0
      p.PreviousHighRow←0
      p.EndOfRows←0
-     p.(Data Rows Columns Header)←⊂⍬
+     p.(Data Rows Columns Header Style)←⊂⍬
      p.QueryStyle←GetStyle
-     p.Style←0 3⍴0
      _←GetStyle ProcessBlocks p
      _←Dispose¨z p.File
      p.Data←⍺ Truncate AssembleData p

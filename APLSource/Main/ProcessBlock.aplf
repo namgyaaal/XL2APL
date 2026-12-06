@@ -8,7 +8,7 @@
      (nc ci uc)←p ProcessColumnIndices c
      d←nr nc⍴⊂''
      d[↓⍉↑ri ci]←v
-     s←(⍉↑ri ci)[⍸sm;],st
+     s←(⊂st),⍨sm∘/¨ri ci
      p.Block>1:uc(↑¨↓⍉d)s
      p.FirstRow←p GetFirstRowWithData m
      i←p.WorkbookInfo

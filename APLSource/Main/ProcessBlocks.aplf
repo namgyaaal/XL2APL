@@ -4,7 +4,7 @@
      i d s←⍵ ProcessBlock b
      ne←~0∊⍴i
      ⍵.Data,←d
-     ⍵.Style←⍪s
+     ⍵.Style,←s
      ⍵.Columns,←ne/⊂i
      ⍵.Rows,←ne/≢⊃d
      wi←⍵.WorkbookInfo
