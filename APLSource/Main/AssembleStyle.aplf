@@ -1,0 +1,12 @@
+ AssembleStyle←{
+     p←⍵
+     ~0∊p.Style∊⊂⍬:⍬
+     i←⍳≢p.Style
+     fc←⍸(∊⍳∘≢¨p.Columns)∊0
+     of←(⍴p.Columns)↑0,+\(≢¨p.Data)[fc]
+     ri←∊of+p.Style[⍸0=3|i]
+     ci←∊p.Style[⍸1=3|i]
+     st←∊p.Style[⍸2=3|i]
+     m←(0=⍺.RowsToRead)∨⍺.RowsToRead>ri
+     m∘/¨(ri ci st)
+ }
